@@ -18,12 +18,26 @@ class Weekly(unittest.TestCase):
         self.assertEqual(w.canonical('https://openai.com/index/test/?utm_source=test#main'),'https://openai.com/index/test')
     def test_sources(self):
         url='https://openai.com/index/example/'
-        rows=[dict(url=url,d='2026-12-20'),dict(url=url,d='2026-12-23'),dict(url=url,d='2026-12-24'),dict(url=url+'other',d='2026-12-25')]
-        with patch.object(w,'ask',return_value=(rows,{w.canonical(url)})),patch.object(w,'inspect_url',return_value=(url,'正文')):
+        rows=[dict(url=url),dict(url=url+'?utm_source=example'),dict(url='https://example.com/fake')]
+        with patch.object(w,'api',return_value={'results':rows}) as api,patch.object(w,'inspect_url',return_value=(url,'正文','2026-12-23')):
             self.assertEqual(len(w.candidates(w.CATS[0],*w.period(dt.date(2026,12,28)),set())),1)
+            self.assertEqual(api.call_args.args[0],'v1/tools/search')
+            self.assertIn('before:2026-12-28',api.call_args.args[1]['query'])
+    def test_deepseek_and_gallery(self):
+        doc=dict(url='https://openai.com/index/sample/',body='example',d='2026-12-24')
+        article=dict(i='0',s='机构',t='标题',b='摘要',f='看点',art='video',url='https://example.org/invalid')
+        def reply(text): return {'choices':[{'finish_reason':'stop','message':{'content':text}}]}
+        with patch.object(w,'api',side_effect=[reply(' '),reply(json.dumps({'items':[article,article,dict(i='3')]}))]) as api:
+            selected=w.select(w.CATS[0],[doc],[])
+            self.assertEqual(len(selected),1)
+            self.assertEqual(selected[0]['url'],doc['url'])
+            self.assertEqual(api.call_args.args[0],'chat/completions')
+            self.assertEqual(api.call_args.args[1]['response_format']['type'],'json_object')
+            self.assertEqual(w.image(selected[0]),w.gallery()['video'])
+        for k in w.ART: self.assertTrue(w.image({'art':k}))
     def test_atomic_and_rerun(self):
         day=dt.date(2026,12,28)
-        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.dict(os.environ,{'OPENAI_API_KEY':'mock'}),patch.object(w,'candidates',return_value=[]),patch.object(w,'select',return_value=[]),patch.object(w,'image',return_value='img') as im:
+        with tempfile.TemporaryDirectory() as tmp,patch.object(w,'ROOT',Path(tmp)),patch.dict(os.environ,{'DEEPSEEK_API_KEY':'mock'}),patch.object(w,'candidates',return_value=[]),patch.object(w,'select',return_value=[]),patch.object(w,'image',return_value='img') as im:
             old=Path(tmp)/'2026-12-23.json'
             old.write_text('[]')
             with self.assertRaises(RuntimeError):w.main(day)

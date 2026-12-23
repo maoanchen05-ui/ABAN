@@ -45,12 +45,11 @@ jobs:
         run: |
           python -m unittest -v test_weekly
           node build.cjs
-      - name: Collect and verify last week
+      - name: Search and edit with DeepSeek
         if: github.event_name == 'schedule' || inputs.mode == 'update' || inputs.mode == 'check'
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           NEWS_MODEL: ${{ vars.NEWS_MODEL }}
-          IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
           MODE: ${{ inputs.mode }}
         run: |
           if [ "$MODE" = check ]; then python weekly.py --check; else python weekly.py; fi
