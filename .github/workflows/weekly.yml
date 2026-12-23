@@ -1,0 +1,103 @@
+name: AI Weekly
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly.yml'
+      - 'template.html'
+      - 'render.cjs'
+      - 'build.cjs'
+      - 'issues/*.json'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'publish 发布已有内容 / check 检索试跑（收费） / update 生成并发布上周刊（收费）'
+        type: choice
+        required: true
+        default: publish
+        options: [publish, check, update]
+
+permissions: {}
+concurrency:
+  group: ai-weekly-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the existing issue and weekly logic
+        run: |
+          python -m unittest -v test_weekly
+          node build.cjs
+      - name: Collect and verify last week
+        if: github.event_name == 'schedule' || inputs.mode == 'update' || inputs.mode == 'check'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEWS_MODEL: ${{ vars.NEWS_MODEL }}
+          IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = check ]; then python weekly.py --check; else python weekly.py; fi
+      - name: Validate static HTML and archive
+        if: inputs.mode != 'check'
+        run: |
+          node build.cjs
+          node verify.cjs
+      - name: Save verified issue for later runs
+        if: github.event_name == 'schedule' || inputs.mode == 'update'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- issues/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Archive verified AI weekly issue'
+          gh auth setup-git
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - uses: actions/upload-pages-artifact@v3
+        if: inputs.mode != 'check'
+        with:
+          path: public
+  deploy:
+    needs: build
+    if: inputs.mode != 'check'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4
+  notify:
+    needs: [build, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Log failure in GitHub Issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "AI 风向标更新失败 #$GITHUB_RUN_NUMBER" --body "请检查运行记录 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID 。若已成功归档，可手动选择 publish 恢复发布。"

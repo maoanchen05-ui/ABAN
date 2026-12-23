@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="AI风向标 · %%RANGE%%，%%COUNT%% 条值得关注的模型、行业、机器人、开发与研究资讯。">
+<title>AI风向标 · %%RANGE%%</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#10192c;--blue:#225dea;--dim:#657187;--line:#e5e9f0;--pad:clamp(16px,4vw,52px);color-scheme:light}
+body{margin:0;background:#f8f9fc;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;touch-action:manipulation}button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #789ffc;outline-offset:3px}
+.ico{height:1.25em;width:1.25em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.wrap{width:min(calc(100% - 2 * var(--pad)),1140px);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.brand,.tools,.week,nav,.meta,.source,.source a,.focus,button,.bar,footer{display:flex;align-items:center}
+.top{min-height:84px;justify-content:space-between;gap:10px}
+.brand{gap:11px}.logo{width:44px;height:44px;flex:none}
+h1,h2,p{margin:0}h1{font-size:1.82rem;font-weight:850;letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
+h1 b{font:900 1.09em/1 Arial,sans-serif;letter-spacing:-.055em;margin-right:4px}
+.week{gap:8px;color:var(--dim);font-size:.94rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.week:before{content:"";height:19px;width:1px;background:#dbe0e9;margin:0 13px 0 11px}
+.tools{gap:13px}.tools button{justify-content:center;color:#354155;height:42px}
+#toggleSearch{width:42px;font-size:1.15rem;border-radius:50%}
+#favorites{border-radius:22px;padding:0 16px 0 14px;gap:7px;font-size:.92rem;font-weight:600;border:1px solid #dbe1ea}
+.tools button[aria-pressed=true],#toggleSearch[aria-expanded=true]{background:#ebf1ff;border-color:#d4e2ff;color:var(--blue)}
+button[aria-pressed=true] .ico:not(nav .ico){fill:currentColor}
+.bar{padding:0 0 18px;gap:10px;color:var(--dim)}input{flex:1;width:0;min-width:0;border:1px solid #dae1ec;border-radius:10px;background:#f9fafe;padding:10px 14px;color:var(--ink)}
+.bar button{width:42px;height:44px;justify-content:center}
+nav{gap:10px;padding:25px 0 22px}
+nav button{gap:8px;justify-content:center;color:#445064;font-weight:550;background:white;border:1px solid #dfe5ee;padding:0 19px;height:42px;border-radius:24px;white-space:nowrap;font-size:.95rem}
+nav button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 9px #145eff23}
+#feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+article{display:flex;flex-direction:column;background:white;border:1px solid var(--line);box-shadow:0 3px 12px #14254705;border-radius:18px;overflow:hidden;min-width:0}
+.art{position:relative;aspect-ratio:1.82;overflow:hidden;background:#e8effb;flex:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+#claude img,#helium img{object-position:50% 12%}#hum img{object-position:center 30%}
+.focus{position:absolute;left:18px;top:18px;background:#10172f9e;backdrop-filter:blur(10px);border:1px solid #ffffff45;color:white;gap:6px;border-radius:30px;font-size:.85rem;font-weight:600;padding:5px 12px 5px 9px}
+.focus .ico{color:#fff3e2;background:#ff663b;padding:2px;width:19px;height:19px;border-radius:50%}
+.body{display:flex;flex-direction:column;flex:1;padding:18px 21px 11px;min-width:0}
+.meta{gap:12px;min-height:28px;margin-bottom:10px}
+.tag{background:var(--tint);color:var(--color);font-size:.82rem;font-weight:650;line-height:1.65;border-radius:6px;padding:2px 9px}
+.c1{--color:#245ee3;--tint:#ebf1ff}.c2{--color:#a8500f;--tint:#fff1e1}.c3{--color:#047c6b;--tint:#def8f0}.c4{--color:#7140ca;--tint:#f2ecff}.c5{--color:#b23570;--tint:#fceaf2}
+time{font-size:.875rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.mark{width:44px;height:44px;justify-content:center;margin:-8px -12px -8px auto;color:#7b879b;font-size:1.03rem}
+.mark[aria-pressed=true]{color:var(--blue)}
+h2{font-size:1.28rem;line-height:1.46;font-weight:750;letter-spacing:-.018em;overflow-wrap:anywhere;text-wrap:pretty}
+.summary{margin-top:11px;color:#485368;line-height:1.78}
+.point{margin:15px 0 18px;padding:12px 14px;border-radius:10px;background:#f3f7ff;color:#3c4c68;line-height:1.7}
+.point strong{color:#1d57d6;white-space:nowrap;font-weight:650;margin-right:8px}
+.point .ico{vertical-align:-.21em;margin-right:4px;width:1.15em;height:1.15em;stroke-width:2}
+.source{margin-top:auto;border-top:1px solid #e9edf3;justify-content:space-between;gap:8px;padding-top:6px;font-size:.9rem;color:var(--dim)}
+.source a{min-height:44px;gap:6px;color:#1e58de;text-decoration:none;white-space:nowrap;font-weight:600}
+.source .ico{width:17px;height:17px;stroke-width:2.2}
+#feed.lead .featured{grid-column:1/-1;display:grid;grid-template-columns:49% 1fr}
+.lead .featured .art{aspect-ratio:auto;min-height:350px}
+.lead .featured img{position:absolute;inset:0;object-position:center 35%}
+.lead .featured .body{padding:26px 32px 14px}
+.lead .featured h2{font-size:clamp(1.6rem,2.33vw,1.98rem);line-height:1.37}
+.lead .featured .meta{margin-bottom:14px}
+.lead .featured .summary{font-size:1.045rem}
+.lead .featured .point{margin:16px 0 20px}
+#state{color:var(--dim);margin:0 0 15px;font-size:.94rem}
+#empty{text-align:center;padding:65px 10px;color:var(--dim)}
+#empty button{display:inline-flex;padding:9px 14px;margin-top:10px;color:var(--blue)}
+footer{justify-content:space-between;gap:12px;color:var(--dim);font-size:.875rem;padding:26px 0 35px}
+footer button{min-height:44px;flex:none;color:var(--blue)}
+#notice{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:9px 19px;border-radius:28px;color:white;background:#16223bee;pointer-events:none;white-space:nowrap;font-size:.9rem;box-shadow:0 5px 25px #19263c25}
+@media(hover:hover){.tools button:hover,.mark:hover,nav button[aria-pressed=false]:hover{color:var(--blue);background:#edf3ff}.mark:hover{border-radius:50%}.source a:hover,footer button:hover{text-decoration:underline}}
+@media(max-width:1030px){
+#feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+nav{gap:8px}nav button{padding:0 13px;gap:6px}
+#feed.lead .featured{grid-template-columns:45% 1fr}
+.lead .featured .body{padding:20px 22px 10px}
+.lead .featured h2{font-size:1.52rem}.lead .featured .summary{font-size:1rem}
+}
+@media(min-width:701px) and (max-width:890px){nav{display:grid;grid-template-columns:repeat(3,1fr);padding:17px 0}#feed.lead .featured{grid-template-columns:40% 1fr}.lead .featured .art img{object-fit:contain;background:#072c80}.week:before{margin:0 5px}}
+@media(max-width:700px){
+:root{--pad:clamp(12px,4vw,22px)}
+.top{min-height:81px}.brand{display:grid;grid-template-columns:36px auto;gap:4px 8px;padding:13px 0}
+.logo{height:37px;width:37px;grid-row:1/3;align-self:center}
+h1{font-size:1.44rem;line-height:1.18}.week{font-size:.8125rem;line-height:1.25;letter-spacing:.01em}
+.week:before,.week svg,#favorites span{display:none}
+.tools{gap:4px}.tools #favorites{width:42px;border:0;padding:0;font-size:1.08rem}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 7px;padding:17px 0}
+nav button{height:40px;font-size:.895rem;gap:5px;padding:0;border-radius:22px}
+nav .ico{height:17px;width:17px}
+#feed,#feed.lead .featured{display:flex;flex-direction:column}
+#feed{gap:18px}article{border-radius:16px}
+.art,.lead .featured .art{min-height:0;aspect-ratio:1.79}
+.lead .featured .art{aspect-ratio:1.67}
+.focus{top:12px;left:12px;font-size:.8125rem;padding:4px 10px 4px 7px;gap:5px}
+.focus .ico{width:17px;height:17px}
+.body,.lead .featured .body{padding:16px 17px 8px}
+.meta,.lead .featured .meta{margin-bottom:10px}
+h2,.lead .featured h2{font-size:1.31rem;line-height:1.42;letter-spacing:-.015em}
+.summary{line-height:1.72;margin-top:9px}
+.point,.lead .featured .point{margin:13px 0 14px;padding:11px 12px}
+.source{padding-top:4px;font-size:.875rem}
+footer{padding:15px 2px 24px;font-size:.815rem}
+}
+@media(max-width:374px){nav button{font-size:.875rem;gap:3px}nav .ico{width:15px}.tools{gap:0}.body,.lead .featured .body{padding:14px 14px 6px}.source{font-size:.82rem}}
+@media(max-width:345px){nav .ico{display:none}}
+
+.archive{position:relative;z-index:4}
+.archive summary,.archive a{font-size:.92rem;color:#31445f;display:flex;gap:6px;align-items:center;justify-content:center;min-height:42px;cursor:pointer}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary{list-style:none;white-space:nowrap}
+.archive div{position:absolute;top:46px;right:0;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;width:225px;box-shadow:0 9px 32px #20355a24;max-height:51vh;overflow:auto}
+.archive a{text-decoration:none;border-radius:9px;font-variant-numeric:tabular-nums}
+.archive a:hover,.archive a[aria-current]{background:#eef4ff;color:var(--blue)}
+@media(max-width:700px){.archive summary{font-size:.875rem}.archive summary .ico{display:none}.archive div{right:-75px}}
+@media(max-width:370px){.archive summary{font-size:0}.archive summary .ico{display:block;width:20px;height:20px}.archive{min-width:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top">
+<div class="brand">
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+<path fill="#0e399e" d="M17 18 5 44l17-9 6-16z"/>
+<path fill="#2464fa" d="M2 6 44 2 16 20 2 14z"/>
+<path fill="#1245db" d="M16 20 44 2l-9 18-19 10z"/>
+<path fill="#589aff" d="M16 20 46 23 6 44z"/>
+<path fill="#2260f7" d="M16 20 46 23 11 33z"/>
+</svg>
+<h1><b>AI</b>风向标</h1>
+<span class="week">@@cal %%RANGE%%</span>
+</div>
+<div class="tools"><details class="archive"><summary aria-label="往期回顾">@@cal 往期</summary><div>%%ARCHIVE%%</div></details>
+<button type="button" id="toggleSearch" aria-expanded="false" aria-controls="searchbar" title="搜索资讯" aria-label="搜索资讯">@@search</button>
+<button type="button" id="favorites" aria-pressed="false" aria-label="我的收藏" title="我的收藏">@@save<span>我的收藏</span></button>
+</div></div>
+<div class="bar" id="searchbar" role="search" hidden>
+<input id="query" type="search" placeholder="搜索标题、内容或来源" aria-label="搜索标题、内容或来源" autocomplete="off">
+<button id="closeSearch" aria-label="关闭搜索">@@close</button>
+</div></div>
+</header>
+<main class="wrap">
+<nav aria-label="资讯分类">%%TABS%%</nav>
+<div id="state" role="status" hidden></div>
+<div id="feed" class="lead">%%POSTS%%</div>
+<section id="empty" hidden><p></p><button id="reset">查看全部资讯</button></section>
+</main>
+<footer class="wrap"><span>本期共 %%COUNT%% 条 · 配图为 AI 插画</span><button id="back">返回顶部</button></footer>
+<div id="notice" role="status" hidden></div>
+<script>
+(()=>{
+ const archive=document.querySelector('.archive');
+ document.addEventListener('click',e=>{if(!archive.contains(e.target))archive.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')archive.open=false});
+ const $=x=>document.getElementById(x), tabs=[...document.querySelectorAll('[data-cat]')], cards=[...document.querySelectorAll('article')];
+ const store='aifxb:%%DATE%%', input=$('query'), fav=$('favorites'), bar=$('searchbar'), toggle=$('toggleSearch');
+ let cat='0', only=false, timer, kept=new Set();
+ try {kept=new Set(JSON.parse(localStorage.getItem(store)||'[]'))} catch{}
+ function redraw(){
+  const q=input.value.toLowerCase().trim();
+  let count=0;
+  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.cat===cat)));
+  fav.setAttribute('aria-pressed',String(only));
+  for(const a of cards){
+    const saved=kept.has(a.id), m=a.querySelector('.mark');
+    m.setAttribute('aria-pressed',String(saved));
+    m.title=saved?'取消收藏':'收藏';
+    m.setAttribute('aria-label',m.title+'《'+a.querySelector('h2').textContent+'》');
+    a.hidden=(cat!=='0'&&a.dataset.type!==cat)||(only&&!saved)||!a.textContent.toLowerCase().includes(q);
+    if(!a.hidden)count++;
+  }
+  $('feed').classList.toggle('lead',cat==='0'&&!q&&!only);
+  $('state').hidden=!(q||only);
+  $('state').textContent=(only?'我的收藏':'搜索结果')+' · '+count+' 条';
+  $('empty').hidden=count!==0;
+  $('empty').querySelector('p').textContent=only&&!kept.size?'暂无收藏，点按资讯右上角的书签即可收藏。':'没有符合当前条件的资讯。';
+ }
+ function search(open){
+  bar.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  if(open) input.focus();
+  else {input.value='';redraw();toggle.focus()}
+ }
+ function toast(s){
+  clearTimeout(timer);$('notice').textContent=s;$('notice').hidden=false;
+  timer=setTimeout(()=>$('notice').hidden=true,1600);
+ }
+ for(const t of tabs)t.onclick=()=>{cat=t.dataset.cat;redraw()};
+ for(const a of cards)a.querySelector('.mark').onclick=()=>{
+   const add=!kept.has(a.id);
+   if(add)kept.add(a.id);else kept.delete(a.id);
+   let msg=add?'已加入我的收藏':'已取消收藏';
+   try{localStorage.setItem(store,JSON.stringify([...kept]))}catch{if(add)msg='已收藏，仅本次浏览有效'}
+   redraw();toast(msg)
+ };
+ fav.onclick=()=>{only=!only;cat='0';input.value='';redraw()};
+ toggle.onclick=()=>search(bar.hidden);
+ $('closeSearch').onclick=()=>search(false);
+ input.oninput=redraw;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bar.hidden)search(false)});
+ $('reset').onclick=()=>{only=false;cat='0';search(false)};
+ $('back').onclick=()=>{window.scrollTo(0,0);tabs[+cat].focus({preventScroll:true})};
+ redraw();
+})();
+</script>
+</body></html>
