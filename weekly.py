@@ -217,17 +217,23 @@ def image(row):
 def main(today=None):
     lo,hi=period(today or dt.datetime.now(SH).date())
     dest=ROOT/f'{hi}.json'
-    if dest.exists() or any(p.stem>str(hi) for p in ROOT.glob('*.json')):
+    check='--check' in sys.argv
+    if not check and (dest.exists() or any(p.stem>str(hi) for p in ROOT.glob('*.json'))):
         print('本期已生成或已有更新一期，直接复用。'); return
     if not os.getenv('DEEPSEEK_API_KEY','').strip(): raise RuntimeError('请先设置 DEEPSEEK_API_KEY')
     seen=set()
-    for p in sorted(ROOT.glob('*.json'))[-4:]:
+    for p in sorted(p for p in ROOT.glob('*.json') if p.stem<str(hi))[-4:]:
         seen.update(canonical(x['url']) for x in json.loads(p.read_text('utf8')))
     prior=[]
     groups=[select(cat,candidates(cat,lo,hi,seen),prior) for cat in CATS]
+    if check:
+        report=f"DeepSeek 采编试跑 {lo} 至 {hi}（不发布）\n\n"+'\n'.join(f'- {cat} {len(group)} 条' for cat,group in zip(CATS,groups))
+        print(report,flush=True)
+        if os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out: print(report,file=out)
     if not all(groups): raise RuntimeError('部分分类没有可核验的新闻，保留上期：'+','.join(c for c,g in zip(CATS,groups) if not g))
     rows=[g[i] for i in range(5) for g in groups if i<len(g)]
-    if '--check' in sys.argv:
+    if check:
         print('仅核验，不配图、不发布：',len(rows));return
     for i,row in enumerate(rows):
         print('插画',i+1,'/',len(rows),flush=True)
