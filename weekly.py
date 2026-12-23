@@ -37,7 +37,7 @@ def canonical(url):
         return ''
     if u.hostname=='arxiv.org' and not re.fullmatch(r'/abs/\d{4}\.\d{4,5}(v\d+)?',u.path):
         return ''
-    query=urlencode([(k,v) for k,v in parse_qsl(u.query) if not k.lower().startswith(('utm_','ref','trk'))])
+    query=urlencode([(k,v) for k,v in parse_qsl(u.query) if not k.lower().startswith(('utm_','ref','trk','ncid'))])
     return urlunsplit(('https',u.hostname,u.path.rstrip('/'),query,''))
 
 class Redirect(HTTPRedirectHandler):
@@ -53,8 +53,10 @@ class Page(HTMLParser):
         self.dates=[]
         self.date_tags=[]
         self.structured=False
+        self.head=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='h1' and self.head is None: self.head=len(self.parts)
         if tag in ('style','script','svg','noscript'): self.skip+=1
         if tag=='script': self.structured=a.get('type')=='application/ld+json'
         if tag=='meta' and (a.get('property') or a.get('name') or a.get('itemprop') or '').lower() in ('article:published_time','datepublished','citation_publication_date','date','pubdate','publication_date','published_time'):
@@ -68,6 +70,22 @@ class Page(HTMLParser):
             self.dates.extend(re.findall(r'"datePublished"\s*:\s*"([^"]+)"',s))
         if not self.skip and s.strip(): self.parts.append(s.strip())
 
+def byline_date(page):
+    """Prefer the printed byline near the article heading over SEO/related dates."""
+    if page.head is None: return
+    after=' '.join(page.parts[page.head:])[:520]
+    before=' '.join(page.parts[:page.head])[-110:]
+    pattern=r'(?<!\d)(?:20\d\d[-/.年]\d{1,2}[-/.月]\d{1,2}日?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[A-Za-z.]* \d{1,2},? 20\d\d|\d{1,2} [A-Za-z]{3,9} 20\d\d)(?!\d)'
+    for s in (after,before):
+        m=re.search(pattern,s,re.I)
+        if not m or re.search(r'updated|modified|更新',s[max(0,m.start()-20):m.start()],re.I): continue
+        d=m.group().replace('年','-').replace('月','-').replace('日','').replace('/','-').replace(',','').replace('Sept.','Sep')
+        if d[0:4].isdigit(): d=d.replace('.','-')
+        else: d=d.replace('.','')
+        for fmt in ('%Y-%m-%d','%B %d %Y','%b %d %Y','%d %B %Y','%d %b %Y'):
+            try: return dt.datetime.strptime(d,fmt).date()
+            except ValueError: pass
+
 def date_evidence(page,text,date):
     def parse(s):
         s=s.strip().replace('/','-')
@@ -75,6 +93,8 @@ def date_evidence(page,text,date):
             t=dt.datetime.fromisoformat(s.replace('Z','+00:00'))
             return (t.astimezone(SH) if t.tzinfo else t).date()
         except ValueError: return None
+    printed=byline_date(page)
+    if printed: return printed==date
     known=[d for d in map(parse,page.dates or page.date_tags[:1]) if d]
     if known: return date==known[0]
     y,m,d=date.year,date.month,date.day
@@ -145,7 +165,9 @@ def candidates(cat,lo,hi,seen):
                 final,body,date=page
                 if canonical(final) in seen: continue
                 seen.update([key,canonical(final)])
-                found.append(dict(url=final,d=date,body=body))
+                parsed=urlsplit(final)
+                clean=urlunsplit(('https',parsed.netloc,parsed.path,urlsplit(canonical(final)).query,''))
+                found.append(dict(url=clean,d=date,body=body))
                 if len(found)>=6: break
             except (ValueError,URLError,OSError,UnicodeError,HTTPException) as e:
                 print('跳过无法核验的来源',type(e).__name__)

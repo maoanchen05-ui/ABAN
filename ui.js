@@ -83,7 +83,7 @@ async function poster(a){
  let y=665
  function lines(str,font,height,limit,color){
    ctx.fillStyle=color;ctx.font=font;let l='',rows=[]
-   for(const ch of str){if(ctx.measureText(l+ch).width>786){rows.push(l);l=''}l+=ch}
+   for(const ch of str.match(/[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*|./gu)||[]){if(l&&ctx.measureText(l+ch).width>786){rows.push(l);l=''}l+=ch}
    rows.push(l);rows.slice(0,limit).forEach((s,i)=>{ctx.fillText(i===limit-1&&rows.length>limit?s.slice(0,-1)+'…':s,54,y);y+=height});y+=15
  }
  lines(info(a).title,'bold 48px sans-serif',62,3,'#132039')

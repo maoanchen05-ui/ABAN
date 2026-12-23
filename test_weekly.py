@@ -12,6 +12,11 @@ class Weekly(unittest.TestCase):
         self.assertTrue(w.date_evidence(page,'',dt.date(2026,12,21)))
         self.assertFalse(w.date_evidence(page,'Dec 20, 2026',dt.date(2026,12,20)))
         self.assertTrue(w.date_evidence(w.Page(),'Dec 21, 2026',dt.date(2026,12,21)))
+    def test_byline(self):
+        page=w.Page()
+        page.feed('<meta property="article:published_time" content="2026-12-23"><h1>News</h1><span>December 21, 2026</span><p>Article</p><time datetime="2026-12-24">Other story</time>')
+        self.assertTrue(w.date_evidence(page,'',dt.date(2026,12,21)))
+        self.assertFalse(w.date_evidence(page,'',dt.date(2026,12,23)))
     def test_urls(self):
         for url in ('http://openai.com/demo','https://openai.com/','https://example.org/demo','https://arxiv.org/list/recent'):
             self.assertFalse(w.canonical(url))

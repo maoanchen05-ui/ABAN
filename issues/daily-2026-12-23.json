@@ -1,1 +1,122 @@
-[{"s": "OpenAI", "t": "OpenAI 发布 GPT-6.2 Cyber 安全模型", "b": "OpenAI 推出 GPT-6.2 Cyber，主打自主发现漏洞、编写补丁并红队测试自身修复，同时向 Daybreak 客户开放 GPT-6.3 Astra 等模型。官方称其在 ExploitBench Plus 上任意代码执行率达 82.7%。", "f": "面向授权安全研究，强调二进制分析与补丁能力，并配套账号安全与滥用监控等防护措施。", "c": 1, "id": "n7bcfd617ed679f32", "url": "https://openai.com/index/introducing-gpt-6-2-cyber/", "d": "2026-12-23", "art": "code", "alt": "编程笔记本"}, {"s": "Figure", "t": "Figure 建400台人形机器人车队强化学习设施", "b": "Figure 宣布建成名为 The Loop 的研究设施，400 台人形机器人全天候在家庭式水槽与洗碗机工位反复练习洗碗，每五分钟上传成功与失败经验，用于微调模型并回传新策略。", "f": "以车队规模做真实世界强化学习，可分组并行对比算法与奖励设计，目标是让机器人互相共享经验。", "c": 3, "id": "n7b13aa6bff3fd769", "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale", "d": "2026-12-22", "art": "hum", "alt": "工厂人形机器人"}, {"s": "Hugging Face", "t": "NVIDIA 在 Isaac Sim 中支持 Microduck 原生接口", "b": "NVIDIA 发布教程，Isaac Sim 6.2 现已支持 Microduck 原生 API，开发者可用同一接口在仿真与实体机器人间切换。教程在 Jetson Orin Nano 上运行 Hermes 智能体，结合 Cosmos 与 Nemotron 3.5 Bolt 实现场景理解与文本指令控制。", "f": "仿真与实体共用一套接口，硬件在环可反复重置场景测试智能体", "c": 4, "id": "n603c291a67ab7415", "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck?ncid=so-link-531508", "d": "2026-12-22", "art": "agents", "alt": "多智能体协作"}, {"s": "OpenAI", "t": "ChatGPT金融服务版升级，接入GPT-6.3 Astra", "b": "OpenAI更新ChatGPT金融服务版，基于本月发布的GPT-6.3 Astra强化金融推理与判断，新增公司筛选器、更精准的金融搜索索引，并接入LSEG共识预期与Grata私营公司数据。", "f": "厂商自测显示，GPT-6.3 Astra在56项内部投行任务上平均得分50.9%，高于Claude Fable 5.2的46.8%，单任务成本约低70%。", "c": 2, "id": "n485b3725f878d0a2", "url": "https://openai.com/index/chatgpt-financial-services-updates/", "d": "2026-12-21", "art": "deal", "alt": "企业合作握手"}, {"s": "Google Research", "t": "Google 推出 Model Specializer 原型系统", "b": "Google Research 发布论文与实验原型 Model Specializer，让领域专家用自然语言和自有数据自动完成数据校验、提示优化与微调。模拟评测覆盖 13 个数据集，系统多数情况下遵循规范流程并提升表现。", "f": "自主智能体自动完成数据检查、提示优化与微调，降低领域专家自建模型门槛。", "c": 5, "id": "nea2f6250042c9b36", "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/?utm_source=twitter&utm_medium=social&utm_campaign=social_post&utm_content=gr-acct#1", "d": "2026-12-18", "art": "agents", "alt": "多智能体协作"}, {"s": "现代汽车集团", "t": "Atlas 在美工厂完成端到端作业试点", "b": "现代汽车集团发布技术访谈，介绍波士顿动力 Atlas 在 Metaplant America 完成端到端作业概念验证：从制造执行系统接单、找件放件、扫码，并通过 Orbit 向操作员展示指标、自主处理掉件等异常。", "f": "人形机器人首次串联接单、取放、扫码与异常处理全流程，属试点部署而非量产落地。", "c": 3, "id": "n5a80ae8b36e2c911", "url": "https://www.hyundaimotorgroup.com/en/tv/atlas-robot-hmgma-end-to-end-task-evolution", "d": "2026-12-23", "art": "factory", "alt": "工厂机械臂"}, {"s": "Hugging Face", "t": "让本地编码模型跑得够快以支撑编码智能体", "b": "社区文章指出编码智能体每步都会重发整段对话，瓶颈常在提示处理而非生成。建议开启提示缓存、把上下文留在显存、调好并行槽位与工具调用解析，并给出 llama.cpp、LM Studio、Ollama、vLLM 的对应设置。", "f": "先定位是读还是写慢，再调缓存与上下文，工具调用失败会放大延迟", "c": 4, "id": "nb9885ce212661526", "url": "https://huggingface.co/blog/RightNowAI/local-coding-model-for-a-coding-agent", "d": "2026-12-23", "art": "code", "alt": "编程笔记本"}, {"s": "AMD", "t": "AMD EPYC 9006 SP8服务器CPU投产", "b": "AMD宣布EPYC 9006 SP8服务器CPU进入量产，旗舰128核型号已达量产就绪，合作平台预计2027年上半年开始出货，面向企业IT、医疗、边缘与电信部署。", "f": "产品覆盖8至128核、130W至400W，主打更高线程密度以支撑并发智能体沙箱，并搭配更快内存与PCIe Gen 6。", "c": 2, "id": "n092cb7d5d79278e0", "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html", "d": "2026-12-22", "art": "server", "alt": "数据中心服务器"}, {"s": "MIT CSAIL", "t": "MIT 提出 LARS 降低端侧微调显存", "b": "MIT CSAIL 与哈佛团队提出 LARS 方法，压缩训练中的中间激活存储。论文称在 GPU 上仅用约 77% 显存、CPU 上约 53%，长上下文下比 LoRA 更省内存，但精度略低。", "f": "压缩中间激活以降低端侧微调内存占用，长上下文场景收益更明显。", "c": 5, "id": "nb1fba7af952dba66", "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217#1", "d": "2026-12-18", "art": "neural", "alt": "发光神经网络立方体"}, {"s": "Mistral", "t": "Mistral 5 Nano 与 Flash 预览版发布", "b": "Mistral 与 NVIDIA 合作推出 Mistral 5 Nano（95B 参数、7B 激活）和 Flash（422B、24B 激活）预览版，采用开放权重许可，主打高效推理与智能体编码，已可通过 API 和 Hugging Face 获取。", "f": "小体量开放权重模型，厂商自测称 Flash 在 AA 智能指数得 40.4，Nano 可在单张 Hopper GPU 运行。", "c": 1, "id": "n12be5a024826a820", "url": "https://mistral.ai/news/mistral-5/#1", "d": "2026-12-17", "art": "gpu", "alt": "计算芯片"}, {"s": "现代汽车集团", "t": "现代机器人完成医院送药六个月试点", "b": "现代汽车集团机器人实验室与翰林大学圣心医院合作，开展为期六个月的送药机器人概念验证，覆盖昼夜配送与多个病区，在真实医疗环境中测试并改进技术与服务。", "f": "服务机器人进入医院多病区昼夜运行，重点验证人机安全共存与运营流程，仍属试点阶段。", "c": 3, "id": "nb48c4d8277a68b5a", "url": "https://www.hyundaimotorgroup.com/en/tv/beyond-the-lab--hallym-university-sacred-heart-hospital-medication-delivery-robot-poc", "d": "2026-12-23", "art": "hand", "alt": "灵巧机械手"}]
+[
+  {
+    "s": "Figure",
+    "t": "Figure 让 400 台人形机器人一起学洗碗",
+    "b": "Figure 宣布建成名为 The Loop 的研究设施，400 台人形机器人全天候在家庭式水槽与洗碗机工位反复练习洗碗，每五分钟上传成功与失败经验，用于微调模型并回传新策略。",
+    "f": "每台机器人都能借鉴其他机器人的试错结果。研究人员还可以把机器人分组，对比不同训练方法的实际效果。",
+    "c": 3,
+    "id": "n7b13aa6bff3fd769",
+    "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+    "d": "2026-12-22",
+    "art": "hum",
+    "alt": "工厂人形机器人"
+  },
+  {
+    "s": "OpenAI",
+    "t": "ChatGPT 金融服务版接入 GPT-6.3 Astra",
+    "b": "OpenAI 更新了 ChatGPT 金融服务版，新增公司筛选器，改进金融搜索，并接入 LSEG 的分析师一致预期和 Grata 的私营公司数据。",
+    "f": "分析师可以先用条件筛出公司，再对照公开市场预期和私营公司资料，减少在多个数据源之间切换的次数。",
+    "c": 2,
+    "id": "n485b3725f878d0a2",
+    "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+    "d": "2026-12-22",
+    "art": "deal",
+    "alt": "企业合作握手"
+  },
+  {
+    "s": "NVIDIA · Hugging Face",
+    "t": "在仿真和真机之间切换，用同一套接口控制 Microduck",
+    "b": "NVIDIA 发布教程，Isaac Sim 6.2 现已支持 Microduck 原生 API，开发者可用同一接口在仿真与实体机器人间切换。教程在 Jetson Orin Nano 上运行 Hermes 智能体，结合 Cosmos 与 Nemotron 3.5 Bolt 实现场景理解与文本指令控制。",
+    "f": "开发者能先在仿真中反复重置场景，再用相同的控制指令在实体机器人上验证效果。",
+    "c": 4,
+    "id": "n603c291a67ab7415",
+    "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "d": "2026-12-21",
+    "art": "code",
+    "alt": "代码与调试工具"
+  },
+  {
+    "s": "OpenAI",
+    "t": "OpenAI 发布安全模型 GPT-6.2 Cyber",
+    "b": "OpenAI 发布 GPT-6.2 Cyber，并通过 Daybreak 计划向符合条件的团队开放新模型，用于软件安全审查和修复验证。",
+    "f": "新模型把检查和修复放在同一个工作流程里。OpenAI 同时对使用资格、账户安全和滥用监测提出要求。",
+    "c": 1,
+    "id": "n7bcfd617ed679f32",
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    "d": "2026-12-21",
+    "art": "voy",
+    "alt": "OpenAI 标志与星轨"
+  },
+  {
+    "s": "Google Research",
+    "t": "Google 推出 Model Specializer 原型系统",
+    "b": "Google Research 发布论文与实验原型 Model Specializer，让领域专家用自然语言和自有数据自动完成数据校验、提示优化与微调。模拟评测覆盖 13 个数据集，系统多数情况下遵循规范流程并提升表现。",
+    "f": "自主智能体自动完成数据检查、提示优化与微调，降低领域专家自建模型门槛。",
+    "c": 5,
+    "id": "nea2f6250042c9b36",
+    "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+    "d": "2026-12-18",
+    "art": "agents",
+    "alt": "多智能体协作"
+  },
+  {
+    "s": "AMD",
+    "t": "AMD 面向 SP8 平台的 EPYC 9006 处理器投产",
+    "b": "AMD宣布EPYC 9006 SP8服务器CPU进入量产，旗舰128核型号已达量产就绪，合作平台预计2027年上半年开始出货，面向企业IT、医疗、边缘与电信部署。",
+    "f": "产品覆盖8至128核、130W至400W，主打更高线程密度以支撑并发智能体沙箱，并搭配更快内存与PCIe Gen 6。",
+    "c": 2,
+    "id": "n092cb7d5d79278e0",
+    "url": "https://www.amd.com/en/blogs/2026/amd-epyc--9006-sp8-server-cpus-now-in-production.html",
+    "d": "2026-12-21",
+    "art": "server",
+    "alt": "数据中心服务器"
+  },
+  {
+    "s": "现代汽车集团",
+    "t": "现代机器人完成医院送药六个月试点",
+    "b": "现代汽车集团机器人实验室与翰林大学圣心医院合作，开展为期六个月的送药机器人概念验证，覆盖昼夜配送与多个病区，在真实医疗环境中测试并改进技术与服务。",
+    "f": "服务机器人进入医院多病区昼夜运行，重点验证人机安全共存与运营流程，仍属试点阶段。",
+    "c": 3,
+    "id": "nb48c4d8277a68b5a",
+    "url": "https://www.hyundaimotorgroup.com/en/tv/beyond-the-lab--hallym-university-sacred-heart-hospital-medication-delivery-robot-poc",
+    "d": "2026-12-18",
+    "art": "hand",
+    "alt": "灵巧机械手"
+  },
+  {
+    "s": "MIT CSAIL",
+    "t": "MIT 团队用 LARS 降低小型设备微调模型的内存需求",
+    "b": "MIT 与哈佛大学的研究人员提出 LARS，通过压缩训练时保存的中间计算结果来节省内存。与研究使用的高效微调基线相比，GPU 显存用量约为原先的 77%，CPU 内存用量约为 53%。",
+    "f": "这项研究把重点放在训练过程中临时保存的数据上。对内存有限的设备来说，这部分开销也可能限制模型微调。",
+    "c": 5,
+    "id": "nb1fba7af952dba66",
+    "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+    "d": "2026-12-17",
+    "art": "science",
+    "alt": "摊开的研究论文与原子模型"
+  },
+  {
+    "s": "Mistral",
+    "t": "Mistral 5 Nano 和 Flash 发布预览版",
+    "b": "Mistral 与 NVIDIA 合作推出 Mistral 5 Nano（95B 参数、7B 激活）和 Flash（422B、24B 激活）预览版，采用开放权重许可，主打高效推理与智能体编码，已可通过 API 和 Hugging Face 获取。",
+    "f": "两款模型每次推理只激活一部分参数。厂商称 Nano 可在单张 Hopper GPU 上运行。",
+    "c": 1,
+    "id": "n12be5a024826a820",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "d": "2026-12-17",
+    "art": "neural",
+    "alt": "分层的神经网络立方体"
+  },
+  {
+    "s": "现代汽车集团",
+    "t": "Atlas 在美国工厂试跑从接单到扫码的整套流程",
+    "b": "现代汽车集团发布技术访谈，介绍波士顿动力 Atlas 在 Metaplant America 完成端到端作业概念验证：从制造执行系统接单、找件放件、扫码，并通过 Orbit 向操作员展示指标、自主处理掉件等异常。",
+    "f": "测试还覆盖了零件掉落后的处理。这次演示属于概念验证，尚不能说明流水线长期运行的表现。",
+    "c": 3,
+    "id": "n5a80ae8b36e2c911",
+    "url": "https://www.hyundaimotorgroup.com/en/tv/atlas-robot-hmgma-end-to-end-task-evolution",
+    "d": "2026-12-17",
+    "art": "factory",
+    "alt": "工厂机械臂"
+  }
+]
