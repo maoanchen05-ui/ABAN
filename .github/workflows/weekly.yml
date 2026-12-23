@@ -1,19 +1,21 @@
-name: AI Weekly
+name: AI Daily and Weekly
 on:
   schedule:
-    - cron: '0 0 * * 1'
+    - cron: '0 0 * * *'
   push:
     branches: [main]
     paths:
       - '.github/workflows/weekly.yml'
       - 'template.html'
+      - 'ui.js'
+      - 'ui.css'
       - 'render.cjs'
       - 'build.cjs'
       - 'issues/*.json'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'publish 发布已有内容 / check 检索试跑（收费） / update 生成并发布上周刊（收费）'
+        description: 'publish 发布已有内容 / check 检索试跑（收费） / update 生成日报并补齐周刊（收费）'
         type: choice
         required: true
         default: publish
@@ -56,6 +58,7 @@ jobs:
       - name: Validate static HTML and archive
         if: inputs.mode != 'check'
         run: |
+          python projects.py
           node build.cjs
           node verify.cjs
       - name: Save verified issue for later runs
@@ -67,7 +70,7 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Archive verified AI weekly issue'
+          git commit -m 'Archive verified daily news and weekly digest'
           gh auth setup-git
           git push origin "HEAD:$GITHUB_REF_NAME"
       - uses: actions/upload-pages-artifact@v3

@@ -1,4 +1,4 @@
-"""Build one immutable weekly issue. Python 3.11+ standard library."""
+"""Build daily editions and weekly digests. Python 3.11+ standard library."""
 import base64, datetime as dt, hashlib, json, os, re, sys, tempfile, time
 from pathlib import Path
 from http.client import HTTPException
@@ -93,7 +93,7 @@ def inspect_url(url,lo,hi):
     if len(body)<400 or not canonical(final): return
     matches=[lo+i*DAY for i in range((hi-lo).days+1) if date_evidence(page,body,lo+i*DAY)]
     if len(matches)==1:
-        return final,body[:10500],matches[0].isoformat()
+        return final,body[:8000],matches[0].isoformat()
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
@@ -114,15 +114,15 @@ def api(path,body):
         time.sleep(4*(attempt+1))
 
 SEARCH=[
-    [('AI model introducing release','openai.com anthropic.com blog.google deepmind.google mistral.ai'),
+    [('new AI model release','openai.com anthropic.com blog.google deepmind.google mistral.ai'),
      ('large language model release weights','huggingface.co qwenlm.github.io api-docs.deepseek.com ai.meta.com blogs.nvidia.com')],
-    [('AI partnership investment data center','blogs.microsoft.com blogs.nvidia.com nvidianews.nvidia.com openai.com anthropic.com'),
+    [('AI partnership investment','blogs.microsoft.com blogs.nvidia.com nvidianews.nvidia.com openai.com anthropic.com'),
      ('AI industry infrastructure launch','aboutamazon.com blog.google about.fb.com reuters.com ibm.com amd.com')],
-    [('humanoid robot manipulation robotics','agilityrobotics.com bostondynamics.com figure.ai pi.website unitree.com hyundaimotorgroup.com'),
+    [('robotics automation robot','agilityrobotics.com bostondynamics.com figure.ai pi.website unitree.com hyundaimotorgroup.com'),
      ('robotics embodied AI','blogs.nvidia.com research.google deepmind.google news.mit.edu developer.nvidia.com reuters.com')],
-    [('building AI agents tutorial coding','developers.openai.com github.blog code.visualstudio.com developers.googleblog.com aws.amazon.com'),
+    [('AI agents tutorial','developers.openai.com github.blog code.visualstudio.com developers.googleblog.com aws.amazon.com'),
      ('AI developer tools tutorial','developer.nvidia.com huggingface.co blog.langchain.com vercel.com cursor.com blog.cloudflare.com')],
-    [('artificial intelligence research paper','research.google deepmind.google anthropic.com openai.com news.mit.edu'),
+    [('AI research paper','research.google deepmind.google anthropic.com openai.com news.mit.edu'),
      ('language model evaluation reasoning','arxiv.org nature.com')]
 ]
 
@@ -146,10 +146,10 @@ def candidates(cat,lo,hi,seen):
                 if canonical(final) in seen: continue
                 seen.update([key,canonical(final)])
                 found.append(dict(url=final,d=date,body=body))
-                if len(found)>=7: break
+                if len(found)>=6: break
             except (ValueError,URLError,OSError,UnicodeError,HTTPException) as e:
                 print('跳过无法核验的来源',type(e).__name__)
-        if len(found)>=5 or len(attempted)>22: break
+        if len(found)>=4 or len(attempted)>22: break
     print(cat,'通过链接和日期检查',len(found),flush=True)
     return found
 
@@ -178,7 +178,7 @@ def ask(prompt):
 
 def select(cat,found,prior):
     if not found: return []
-    prompt=f"""请选出 3 至 5 条属于 AI {cat} 的独立消息，按重要性降序，证据不足可少选或跳过。
+    prompt=f"""优先最近一天的消息，选出 2 至 4 条属于 AI {cat} 的独立消息，按重要性降序，证据不足可少选或跳过。
 核对文章主体、首发时间与给定日期，排除重复事件、首页、聚合、软错误、转载。不要重复已选事件。
 依据正文写简体中文。i 为输入记录编号，s 来源机构简称，t 标题 32 字以内，
 b 摘要 60 至 100 字，f 核心看点 35 至 70 字，art 从下面的图库中选取最贴合主题的英文编号。
@@ -199,7 +199,7 @@ b 摘要 60 至 100 字，f 核心看点 35 至 70 字，art 从下面的图库�
         if art not in ART: art=DEFAULT[c-1]
         chosen[idx]=dict(s=r['s'],t=r['t'],b=r['b'],f=r['f'],c=c,id=slug,url=doc['url'],d=doc['d'],art=art,alt=ART[art])
         prior.append(r['t'])
-        if len(chosen)==5: break
+        if len(chosen)==4: break
     return list(chosen.values())
 
 @lru_cache(maxsize=1)
@@ -214,33 +214,71 @@ def image(row):
     if raw[8:12]!=b'WEBP' or len(raw)<500: raise ValueError('插画格式异常')
     return b64
 
-def main(today=None):
-    lo,hi=period(today or dt.datetime.now(SH).date())
-    dest=ROOT/f'{hi}.json'
-    check='--check' in sys.argv
-    if not check and (dest.exists() or any(p.stem>str(hi) for p in ROOT.glob('*.json'))):
-        print('本期已生成或已有更新一期，直接复用。'); return
-    if not os.getenv('DEEPSEEK_API_KEY','').strip(): raise RuntimeError('请先设置 DEEPSEEK_API_KEY')
-    seen=set()
-    for p in sorted(p for p in ROOT.glob('*.json') if p.stem<str(hi))[-4:]:
-        seen.update(canonical(x['url']) for x in json.loads(p.read_text('utf8')))
-    prior=[]
-    groups=[select(cat,candidates(cat,lo,hi,seen),prior) for cat in CATS]
-    if check:
-        report=f"DeepSeek 采编试跑 {lo} 至 {hi}（不发布）\n\n"+'\n'.join(f'- {cat} {len(group)} 条' for cat,group in zip(CATS,groups))
-        print(report,flush=True)
-        if os.getenv('GITHUB_STEP_SUMMARY'):
-            with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out: print(report,file=out)
-    if not all(groups): raise RuntimeError('部分分类没有可核验的新闻，保留上期：'+','.join(c for c,g in zip(CATS,groups) if not g))
-    rows=[g[i] for i in range(5) for g in groups if i<len(g)]
-    if check:
-        print('仅核验，不配图、不发布：',len(rows));return
-    for i,row in enumerate(rows):
-        print('插画',i+1,'/',len(rows),flush=True)
-        row['img']=image(row)
+def read_issue(p):
+    return json.loads(p.read_text('utf8'))
+
+def save_issue(dest,rows):
     with tempfile.NamedTemporaryFile(mode='w',dir=ROOT,encoding='utf8',delete=False,suffix='.tmp') as tmp:
         json.dump(rows,tmp,ensure_ascii=False)
     os.replace(tmp.name,dest)
-    print(dest,len(rows))
+
+def spread(groups,limit):
+    result=[]
+    used=set()
+    for i in range(max(map(len,groups),default=0)):
+        layer=[g[i] for g in groups if len(g)>i]
+        for row in sorted(layer,key=lambda x:x['d'],reverse=True):
+            key=canonical(row['url'])
+            if key and key not in used:
+                used.add(key)
+                result.append(row)
+    return result[:limit]
+
+def digest(today):
+    lo,hi=period(today)
+    dest=ROOT/f'weekly-{hi}.json'
+    if dest.exists() or hi<=dt.date(2026,12,23): return False
+    groups=[[] for _ in CATS]
+    for p in sorted(ROOT.glob('*.json'),reverse=True):
+        if p.name.startswith('weekly-') or not str(lo)<=p.stem[-10:]<=str(hi): continue
+        for x in read_issue(p):
+            if str(lo)<=x['d']<=str(hi): groups[x['c']-1].append(x)
+    rows=spread(groups,15)
+    if not rows: return False
+    save_issue(dest,rows)
+    print('周刊',lo,hi,len(rows))
+    return True
+
+def main(today=None):
+    today=today or dt.datetime.now(SH).date()
+    check='--check' in sys.argv
+    dest=ROOT/f'daily-{today}.json'
+    # A delayed run can also make up the last missing Monday digest.
+    made_week=False if check else digest(today)
+    if not check and dest.exists():
+        print('本期日报已生成，直接复用。');return
+    if not os.getenv('DEEPSEEK_API_KEY','').strip(): raise RuntimeError('请先设置 DEEPSEEK_API_KEY')
+    lo=today-6*DAY
+    prior=[]
+    seen=set()
+    for p in sorted(ROOT.glob('*.json'),reverse=True):
+        if p.name.startswith('weekly-') or p==dest or p.stem[-10:]<str(lo-7*DAY): continue
+        for x in read_issue(p):
+            seen.add(canonical(x['url']))
+            if x['d']>=str(lo): prior.append(x['t'])
+    groups=[select(cat,candidates(cat,lo,today,seen),prior) for cat in CATS]
+    rows=spread(groups,20)
+    report=f"AI 风向标 {today} · 新收录 {len(rows)} 条\n\n"+'\n'.join(f'- {cat} {len(g)} 条' for cat,g in zip(CATS,groups))
+    print(report,flush=True)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as out: print(report,file=out)
+    if not rows:
+        if made_week:
+            print('仅发布周刊，首页保留最近日报。');return
+        raise RuntimeError('没有可核验的新文章，保留上一期')
+    if check: return
+    for x in rows:
+        if x.get('art') not in ART: raise ValueError('无效插图')
+    save_issue(dest,rows)
 
 if __name__=='__main__': main()
