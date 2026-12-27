@@ -129,7 +129,7 @@ def api(path,body):
         except HTTPError as e:
             if e.code not in (429,500,502,503,504) or attempt==2:
                 raise RuntimeError(f'{path} HTTP {e.code}，请检查 DeepSeek 模型权限和余额') from None
-        except (URLError,TimeoutError,json.JSONDecodeError):
+        except (URLError,TimeoutError,ConnectionError,json.JSONDecodeError):
             if attempt==2: raise RuntimeError('DeepSeek 服务暂时不可用') from None
         time.sleep(4*(attempt+1))
 
